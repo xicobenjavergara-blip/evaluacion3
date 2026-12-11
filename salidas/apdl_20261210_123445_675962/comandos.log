@@ -1,0 +1,23 @@
+! APDL log script generated using PyMAPDL (ansys.mapdl.core 0.74.1)
+/STATUS,PROD
+/OUT,_input_tmp_lcsxkjzlpc_.out
+/INP,'C:\Users\Usuariio\Downloads\E03_U3_Archivos_estudiante\salidas\apdl_20261210_123445_675962\modelo_base.mac'
+/OUT,/INQUIRE,,DIRECTORY,,
+*STATUS,,,,,,,,,,,,
+*STATUS,_PRM,,,,,,,,,,,
+*STATUS,PRM_,,,,,,,,,,,
+*STATUS,,,,,,,,,,,,
+*STATUS,_PRM,,,,,,,,,,,
+*STATUS,PRM_,,,,,,,,,,,
+*STATUS,,,,,,,,,,,,
+*STATUS,_PRM,,,,,,,,,,,
+*STATUS,PRM_,,,,,,,,,,,
+*STATUS,,,,,,,,,,,,
+*STATUS,_PRM,,,,,,,,,,,
+*STATUS,PRM_,,,,,,,,,,,
+*STATUS,,,,,,,,,,,,
+*STATUS,_PRM,,,,,,,,,,,
+*STATUS,PRM_,,,,,,,,,,,
+/INQUIRE,,DIRECTORY,,
+/INQUIRE,,DIRECTORY,,
+FINISH

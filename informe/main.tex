@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,siunitx,url}
+% Adaptación de la plantilla de informe U1: se conserva preámbulo, A4, 11 pt y margen 2.4 cm.
+% Límite de la entrega: 3 páginas, incluidos título, figuras, bibliografía y declaración.
+\title{Hito 3: viga bicapa madera--hormig\'on automatizada y verificada en APDL y PyMAPDL}
+\author{Benjamin Vergara}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\section{Problema y objetivo}
+Se estudia una viga simplemente apoyada de $L=5000$ mm y ancho com\'un $b=200$ mm, con madera abajo ($h_m=300$ mm, $E_m=10000$ MPa, $\nu=0{,}30$) y hormig\'on arriba ($h_c=100$ mm, $E_c$ variable, $\nu=0{,}20$), bajo una carga lineal $q$ en el borde superior. La pregunta es cu\'anto cambian la flecha central $u_c$ (desplazamiento vertical en $(L/2,0)$) y las tensiones normales $\sigma_{x,m}$ (madera, $y=150$ mm) y $\sigma_{x,c}$ (hormig\'on, $y=350$ mm), en $x=L/2$, al variar $q\in\{6{,}4;\,8;\,9{,}6\}$ N/mm y $E_c\in\{24000;\,30000;\,36000\}$ MPa, y qu\'e malla basta. El modelo es 2D, est\'atico lineal, de peque\~nas deformaciones, con uni\'on perfecta (nodos compartidos en $y=300$ mm) y sin peso propio; la madera es is\'otropa efectiva, simplificaci\'on que no se generaliza al material real.
+
+\section{Datos, supuestos y m\'etodo}
+\textbf{Modelo.} Elemento PLANE182 con KEYOPT(1)=2 y KEYOPT(3)=3 (tensi\'on plana con espesor $b$) \cite{plane182}. Apoyo A: UX=UY=0; apoyo B: UY=0. La carga son fuerzas nodales $q\,\Delta x$ en los nodos superiores (la mitad en los extremos), reemplazadas con FCUM \cite{fcum}; la resultante es $-qL$. Mallas conformes M1, M2 y M3 (320, 1280 y 5120 elementos) con los mismos puntos de consulta. La tensi\'on se lee por material (selecci\'on y \texttt{*GET} \cite{get}), sin promediar en la interfaz ni usar el m\'aximo junto a un apoyo puntual.
+
+\textbf{Referencia independiente} (Euler--Bernoulli en Python puro; $A_i=bh_i$, $I_i=bh_i^3/12$, $y_i$ desde la fibra inferior):
+\begin{equation}
+\bar y=\frac{\sum E_iA_iy_i}{\sum E_iA_i},\quad D=\sum E_i\bigl[I_i+A_i(y_i-\bar y)^2\bigr],\quad u_c=\frac{5qL^4}{384D},\quad \sigma_{x}=-\frac{E_i M\,(y-\bar y)}{D},
+\end{equation}
+con $M=qL^2/8$. La viga 1D y el continuo 2D no son la misma idealizaci\'on: la referencia no es soluci\'on exacta del modelo.
+
+\textbf{Equivalencia APDL--PyMAPDL.} Tres bloques: (i) materiales y elemento (\texttt{ET}, \texttt{KEYOPT}, \texttt{R}, \texttt{MP} frente a \texttt{et}, \texttt{keyopt}, \texttt{r}, \texttt{mp}); (ii) contorno y carga (\texttt{D}, \texttt{FCUM}, \texttt{F} frente a \texttt{d}, \texttt{fcum}, \texttt{f}); (iii) resultados (\texttt{*GET} con \texttt{ESEL}/\texttt{NSLE} frente a \texttt{get\_value} con selecci\'on por material). En M1 se exige una diferencia relativa $\le 10^{-6}$ en las cinco salidas ($u_c$, $R_A$, $R_B$, $\sigma_{x,m}$, $\sigma_{x,c}$), criterio propio del equipo. Umbrales de la consigna: equilibrio $\le 0{,}1$ \%, cambio M2$\to$M3 de $|u_c|$ $\le 2$ \% y de cada tensi\'on $\le 5$ \%.
+
+\section{Resultados y verificaci\'on}
+Las Tablas~\ref{tab:conv} y~\ref{tab:verif} y las Figuras~\ref{fig:conv} y~\ref{fig:sens} se regeneran con \texttt{postproceso.py} desde los CSV.
+\begin{table}[ht]
+\centering
+\caption{Convergencia con $q=8$ N/mm y $E_c=30000$ MPa. $\Delta$: cambio respecto de la malla anterior; $e_R$: desequilibrio de reacciones. Fuente: \texttt{salidas/tabla\_convergencia.csv}.}\label{tab:conv}
+\input{tabla_convergencia.tex}
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{Verificaci\'on (86 filas en \texttt{salidas/verificacion.csv}). La diferencia con Euler--Bernoulli (referencia anal\'itica, no del motor) es de magnitud, en \%.}\label{tab:verif}
+\input{tabla_verificacion.tex}
+\end{table}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/convergencia.pdf}
+\caption{Convergencia (datos base): (a) $|u_c|$; (b) diferencia respecto de M3.}\label{fig:conv}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/sensibilidad.pdf}
+\caption{Sensibilidad en M2: (a) $|u_c|$ y referencia (trazos); (b) $\sigma_x$.}\label{fig:sens}
+\end{figure}
+
+\section{Interpretaci\'on y conclusiones}
+\textbf{Verificaci\'on.} En M1, APDL y PyMAPDL coinciden en las cinco salidas (diferencia nula). El desequilibrio es $\le 8{,}2\times10^{-8}$ \% en todos los casos y la resultante nodal vale $-qL$. Entre M2 y M3, $|u_c|$ cambia $0{,}394$ \%, $\sigma_{x,m}$ $0{,}027$ \% y $\sigma_{x,c}$ $0{,}026$ \%: se cumplen los umbrales. Se elige \textbf{M2}: su cambio frente a M3 es menor que los umbrales y, con malla fija, las diferencias del barrido son solo f\'isicas. $u_c$ cumple, pero no converge de forma asint\'otica clara (cambios sucesivos de $0{,}449$ \% y $0{,}394$ \%; en las tensiones se reducen a un cuarto), as\'i que no se afirma su convergencia.
+
+\textbf{Sensibilidad.} Con $q=8$ N/mm, bajar $E_c$ a 24000 MPa aumenta $|u_c|$ un $8{,}95$ \% y subirlo a 36000 MPa lo reduce $6{,}37$ \% (referencia: $+9{,}21$ \% y $-6{,}55$ \%); las tensiones cambian $-2{,}91$ \% y $+1{,}94$ \% en magnitud, igual en ambas capas. A $E_c$ fijo, las salidas escalan con $q$ con desviaci\'on relativa $\le 6{,}1\times10^{-8}$.
+
+\textbf{Discrepancia con la referencia.} Las tensiones difieren menos de $0{,}5$ \% de Euler--Bernoulli, pero $|u_c|$ es entre $2{,}64$ \% y $3{,}51$ \% mayor y la diferencia \emph{crece} al refinar, de modo que la malla gruesa no la explica. La brecha absoluta ($0{,}118$ a $0{,}120$ mm con $q=8$ N/mm) es proporcional a $q$ y casi independiente de $E_c$. Una estimaci\'on gruesa de la deformaci\'on por cortante (suma de $GA$ de las capas, $\kappa=5/6$ o $1$) da de $0{,}047$ a $0{,}070$ mm, cerca de la mitad. El cortante (con un Timoshenko m\'as fino) y los apoyos y cargas puntuales siguen como hip\'otesis sin confirmar; una luz mayor ayudar\'ia a separarlos.
+
+\textbf{Alcance y l\'imites.} Se hizo verificaci\'on y sensibilidad num\'erica; no hay validaci\'on. Los resultados valen para este modelo 2D en tensi\'on plana, con madera is\'otropa efectiva, uni\'on perfecta, sin peso propio, fisuraci\'on ni fluencia, y con tres mallas. Para validar se propone ensayar una viga a escala con las mismas capas: carga por pasos con celda de carga, flecha en $L/2$ con transductor, galgas a $y=150$ y $350$ mm en $x=L/2$, $E_m$ y $E_c$ medidos en las mismas piezas con su incertidumbre, y deslizamiento en la interfaz (el modelo lo supone nulo). Esa medici\'on \textbf{no se realiz\'o}.
+
+\section*{Declaraci\'on de uso de IA}
+Se us\'o solo Claude (Anthropic) como asistente para el entorno y la licencia, \texttt{referencia.py}, \texttt{modelo\_base.mac}, \texttt{modelo.py}, \texttt{postproceso.py}, sus pruebas, el an\'alisis y el borrador de este informe. Se comprob\'o con un c\'alculo a mano de la referencia, ejecuciones reales en MAPDL (APDL y PyMAPDL), \texttt{pytest} y el rec\'alculo de las cifras citadas con un script aparte, desde los CSV. Detalle en \texttt{USO\_IA.md} y \texttt{BITACORA.md}.
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}

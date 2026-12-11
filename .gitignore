@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.rst
+*.db
+*.emat
+*.full
+*.lock
+*.aux
+*.bbl
+*.blg
+*.log.latex
+# Basura de macOS, binarios del solver y registro de compilacion LaTeX (se regeneran)
+.DS_Store
+*.esav
+informe/main.log

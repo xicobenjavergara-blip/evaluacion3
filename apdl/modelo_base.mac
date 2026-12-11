@@ -1,0 +1,93 @@
+/CLEAR,START
+! Caso base M1: unidades N, mm, MPa; fuerzas hacia -Y.
+LARGO=5000
+ANCHO=200
+HMAD=300
+HCON=100
+EMAD=10000
+NUMAD=0.3
+ECON=30000
+NUCON=0.2
+CARGAQ=8
+NX=40
+NYM=6
+NYC=2
+/PREP7
+! --- Bloque 1: elemento, espesor y materiales ---
+ET,1,PLANE182
+KEYOPT,1,1,2          ! KEYOPT(1)=2: formulacion de deformaciones mejoradas
+KEYOPT,1,3,3          ! KEYOPT(3)=3: tension plana con espesor (THK = R,1)
+R,1,ANCHO             ! espesor = ancho de la viga b = 200 mm
+MP,EX,1,EMAD          ! material 1: madera (isotropa efectiva)
+MP,PRXY,1,NUMAD
+MP,EX,2,ECON          ! material 2: hormigon
+MP,PRXY,2,NUCON
+TYPE,1
+REAL,1
+/INPUT,malla_base,mac
+! --- Bloque 2: restricciones y cargas ---
+! Peso propio desactivado: no se define DENS ni ACEL.
+D,1,UX,0              ! apoyo A=(0,0): UX=UY=0
+D,1,UY,0
+D,NROD,UY,0           ! apoyo B=(L,0): solo UY=0; sin otras restricciones
+FCUM,REPL             ! un F posterior reemplaza el valor previo (no acumula)
+NTOP1=NYTOT*(NX+1)+1  ! primer nodo del borde superior (x=0)
+NTOP2=NTOP1+NX        ! ultimo nodo del borde superior (x=L)
+FTOT=0                ! resultante aplicada [N]; debe ser -q*L
+*DO,KK,NTOP1,NTOP2
+FNOD=CARGAQ*DX        ! fuerza nodal consistente q*dx [N]; q es N/mm de la seccion completa
+*IF,KK,EQ,NTOP1,THEN
+FNOD=FNOD/2           ! nodo de extremo: mitad del ancho tributario
+*ENDIF
+*IF,KK,EQ,NTOP2,THEN
+FNOD=FNOD/2
+*ENDIF
+F,KK,FY,-FNOD
+FTOT=FTOT-FNOD
+*ENDDO
+ALLSEL,ALL
+FINISH
+/SOLU
+! --- Bloque 3: solucion estatica lineal ---
+ANTYPE,STATIC
+NLGEOM,OFF            ! pequenas deformaciones
+OUTRES,ALL,ALL
+SOLVE
+FINISH
+/POST1
+SET,LAST
+RSYS,0
+ALLSEL,ALL
+! --- Bloque 4: resultados en los nodos de consulta ---
+*GET,UMID,NODE,NMID,U,Y     ! uy en (L/2,0) [mm]; negativo = hacia abajo
+*GET,RAY,NODE,1,RF,FY       ! reaccion vertical en A [N]
+*GET,RBY,NODE,NROD,RF,FY    ! reaccion vertical en B [N]
+! SXM y SXC: seleccionar cada material, no promediar a traves de la interfaz.
+ESEL,S,MAT,,1
+NSLE,S
+*GET,SXM,NODE,NPMAD,S,X     ! sx en (L/2,hm/2), madera [MPa]; positivo = traccion
+ALLSEL,ALL
+ESEL,S,MAT,,2
+NSLE,S
+*GET,SXC,NODE,NPCON,S,X     ! sx en (L/2,hm+hc/2), hormigon [MPa]
+ALLSEL,ALL
+! Coordenadas de los nodos de consulta (trazabilidad)
+*GET,CXU,NODE,NMID,LOC,X
+*GET,CYU,NODE,NMID,LOC,Y
+*GET,CXM,NODE,NPMAD,LOC,X
+*GET,CYM,NODE,NPMAD,LOC,Y
+*GET,CXC,NODE,NPCON,LOC,X
+*GET,CYC,NODE,NPCON,LOC,Y
+*STATUS,UMID
+*STATUS,RAY
+*STATUS,RBY
+*STATUS,SXM
+*STATUS,SXC
+*STATUS,FTOT
+*STATUS,CXU
+*STATUS,CYU
+*STATUS,CXM
+*STATUS,CYM
+*STATUS,CXC
+*STATUS,CYC
+FINISH

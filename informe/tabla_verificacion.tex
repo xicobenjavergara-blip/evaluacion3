@@ -1,0 +1,18 @@
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrl}
+\toprule
+Verificaci\'on & Casos & Peor medida & Tolerancia & Resultado \\
+\midrule
+Resultante nodal $=-qL$ & 12 & $0$ & $1{,}0\times10^{-9}$ & cumple \\
+Equilibrio $|R_A+R_B-qL|/qL$ & 12 & $8{,}2\times10^{-8}$ \% & $0{,}1$ \% & cumple \\
+APDL vs PyMAPDL, M1 (5 salidas) & 5 & $0$ & $1{,}0\times10^{-6}$ & cumple \\
+Cambio M2$\to$M3, $|u_c|$ & 1 & $0{,}394$ \% & $2{,}0$ \% & cumple \\
+Cambio M2$\to$M3, $\sigma_x$ madera & 1 & $0{,}027$ \% & $5{,}0$ \% & cumple \\
+Cambio M2$\to$M3, $\sigma_x$ hormig\'on & 1 & $0{,}026$ \% & $5{,}0$ \% & cumple \\
+Escalamiento lineal con $q$ ($u_c$, $\sigma_x$) & 18 & $6{,}1\times10^{-8}$ & $1{,}0\times10^{-6}$ & cumple \\
+Dif. con Euler--Bernoulli, $u_c$ & 12 & $+2{,}64$ a $+3{,}51$ \% & --- & informativo \\
+Dif. con Euler--Bernoulli, $\sigma_x$ madera & 12 & $-0{,}45$ a $-0{,}32$ \% & --- & informativo \\
+Dif. con Euler--Bernoulli, $\sigma_x$ hormig\'on & 12 & $-0{,}24$ a $-0{,}11$ \% & --- & informativo \\
+\bottomrule
+\end{tabular}
+\endgroup

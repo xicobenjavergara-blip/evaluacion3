@@ -1,0 +1,205 @@
+
+ Ansys Mechanical Enterprise                       
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *         ANSYS MAPDL 2027 R1          LEGAL NOTICES          *
+ ***************************************************************
+ *                                                             *
+ * Copyright (c) 2026 Synopsys, Inc. and ANSYS, Inc.           *
+ * All rights reserved.                                        *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of Ansys, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the Ansys, Inc. online documentation or the Ansys, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * Ansys, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * Ansys, Inc. is a UL registered                              *
+ * ISO 9001:2015 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the Ansys, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the Ansys, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ 2027 R1 
+     
+ Point Releases and Patches installed:   
+     
+ Ansys, Inc. License Manager 2027 R1 
+ Discovery (full install) 2027 R1
+ Core WB Files 2027 R1   
+ CFX (includes CFD-Post) 2027 R1 
+ Chemkin 2027 R1 
+ EnSight 2027 R1 
+ FENSAP-ICE 2027 R1  
+ Fluent (includes CFD-Post) 2027 R1  
+ Polyflow Workspace 2027 R1  
+ Forte (includes EnSight) 2027 R1
+ Rocky (Base) 2027 R1
+ TurboGrid 2027 R1   
+ Speos 2027 R1   
+ SpaceClaim 2027 R1  
+ Catia, Version 5 Geometry Interface 2027 R1 
+ Speos RPC 2027 R1   
+ Speos HPC 2027 R1   
+ Zemax OpticStudio 2027 R1   
+ optiSLang UI 2027 R1
+ Dynamic Reporting 2027 R1   
+ Aqwa 2027 R1
+ Autodyn 2027 R1 
+ Material Calibration App 2027 R1
+ Mechanical APDL 2027 R1 
+ Mechanical Products (includes Mechanical APDL) 2027 R1  
+ Motion 2027 R1  
+ Academic Student 2027 R1
+ ACIS Geometry Interface 2027 R1 
+ AutoCAD Geometry Interface 2027 R1  
+ Catia, Version 4 Geometry Interface 2027 R1 
+ Catia, Version 6 Geometry Interface 2027 R1 
+ Creo Elements/Direct Modeling Geometry Interface 2027 R1
+ Creo Parametric Geometry Interface 2027 R1  
+ Inventor Geometry Interface 2027 R1 
+ JTOpen Geometry Interface 2027 R1   
+ NX Geometry Interface 2027 R1   
+ Parasolid Geometry Interface  2027 R1   
+ Solid Edge Geometry Interface 2027 R1   
+ SOLIDWORKS Geometry Interface 2027 R1   
+
+
+          *****  MAPDL COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = file                                                                                                                                                                                                                                                    
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+       2 PARALLEL PROCESSES REQUESTED WITH SINGLE THREAD PER PROCESS
+    TOTAL OF     2 CORES REQUESTED
+  INPUT FILE NAME              = CONIN$
+  OUTPUT FILE NAME             = C:\Users\Usuariio\Downloads\E03_U3_Archivos_estudiante\salidas\apdl_20261210_123445_675962\file1.out
+
+ PARAMETER STATUS-           (   1 PARAMETERS DEFINED)
+
+ NAME                              VALUE                        TYPE
+ PORT                              50052.0000                    SCALAR
+
+ RELEASE= 2027 R1              BUILD= 27.1      UP20261109   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=file1  12:34:49  DEC 10, 2026  Elapsed Time=       0.047
+
+
+ PRINTOUT RESUMED BY /GOP
+
+ *** VERIFICATION RUN - CASE                                  ***  OPTION=  4
+
+
+ NUMBER OF DISPLAYED ERRORS ALLOWED PER COMMAND=                200
+ NUMBER OF ERRORS ALLOWED PER COMMAND BEFORE ANSYS ABORT=     10000
+ ABORT LEVEL KEY= -1
+ ALL ERRORS WRITTEN TO                                                                                                                                                                                                                                                                     
+ DO NOT TERMINATE /INPUT UPON FIRST ERROR
+
+ CLEAR MAPDL DATABASE AND RESTART
+
+ Ansys Mechanical Enterprise                       
+
+ CLEAR MAPDL DATABASE AND RESTART
+
+ Ansys Mechanical Enterprise                       
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+       ALL        ALL               
+
+
+  Memory available (MB) =    0.0    ,  Memory required (MB) =    0.0    
+
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER     ENAME   TOTAL ELAPSED   AVG ELAPSED
+
+        1       320  PLANE182          0.0000   0.000000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER     ENAME   TOTAL ELAPSED   AVG ELAPSED
+
+        1       320  PLANE182          0.0000   0.000000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =         0.000
+
+
+
+ EXIT MAPDL WHILE IN SERVER MODE
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
+
+ *-----------------------------------------------------------------------------*
+ |                                                                             |
+ |                               RUN COMPLETED                                 |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Ansys MAPDL 2027 R1         Build 27.1         UP20261109    WINDOWS x64   |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Database Requested(-db)     1 MB     Scratch Memory Requested       192 MB |
+ |  Maximum Database Used       1 MB     Maximum Scratch Memory Used     49 MB |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |        CP Time      (sec) =          0.625       Time  =  12:34:51          |
+ |        Elapsed Time (sec) =          3.728       Date  =  12/10/2026        |
+ |                                                                             |
+ *-----------------------------------------------------------------------------*

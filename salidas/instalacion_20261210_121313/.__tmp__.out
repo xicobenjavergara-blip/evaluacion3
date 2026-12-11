@@ -1,0 +1,187 @@
+ Beta activation of the GRPC server.
+
+ ANSYS LICENSE MANAGER ERROR:
+ System clock has been set back.
+ Feature:       ansys
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-88,309
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       mech_2
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       mech_1
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       meba
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ System clock has been set back.
+ Feature:       preppost
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-88,309
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       ane3fl
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       ane3
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       ancfx
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       struct
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       prf
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       prfnls
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ System clock has been set back.
+ Feature:       emag
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-88,309
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       DYNAPP
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       mpba
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       stba
+ License path:  C:\Users\Usuariio\AppData\Local\Temp\\6ab3894e-1ada-4945-a6f4-724f69c19fb7;
+ FlexNet Licensing error:-5,357
+
+ *** ERROR - ANSYS license not available.
+
++--------------------- M A P D L   S T A T I S T I C S ------------------------+
+
+Release: 2027 R1            Build: 27.1       Update: UP20261109   Platform: WINDOWS x64 
+Date Run: 12/10/2026   Time: 12:13     Process ID: 19860
+Operating System: Windows 11  (Build: 26300)
+
+Processor Model: Intel(R) Core(TM) i7-9700 CPU @ 3.00GHz
+
+Compiler: Intel(R) oneAPI Fortran Compiler Version 20250302  (Build: 20260112)
+          Intel(R) oneAPI C/C++ Compiler Version 20250302
+          Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007
+
+Number of machines requested            :    1
+Total number of cores available         :    8
+Number of physical cores available      :    8
+Number of processes requested           :    2
+Number of threads per process requested :    1
+Total number of cores requested         :    2 (Distributed Memory Parallel)               
+MPI Type: INTELMPI
+MPI Version: Intel(R) MPI Library 2021.18.1 for Windows* OS
+
+
+GPU Acceleration: Not Requested
+
+Job Name: file0
+
+  Core                Machine Name   Working Directory
+ -----------------------------------------------------
+     0             DESKTOP-D0R7VN3   C:\Users\Usuariio\Downloads\E03_U3_Archivos_estudiante\salidas\instalacion_20261210_121313
+     1             DESKTOP-D0R7VN3   C:\Users\Usuariio\Downloads\E03_U3_Archivos_estudiante\salidas\instalacion_20261210_121313
+ 
+ 
+
+Total CPU time for main thread                    :        0.6 seconds
+Total CPU time summed for all threads             :        0.2 seconds
+
+Elapsed time spent obtaining a license            :        0.0 seconds
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.0 seconds
+Elapsed time in element formation & assembly      :        0.0 seconds
+Elapsed time in equation solver                   :        0.0 seconds
+Elapsed time in element result calculations       :        0.0 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+
+Sum of disk space used on all processes           :        0.0 MB
+
+Sum of memory used on all processes               :        4.0 MB
+Sum of memory allocated on all processes          :        0.0 MB
+Physical memory available                         :         16 GB
+Total amount of I/O written to disk               :        0.0 GB
+Total amount of I/O read from disk                :        0.0 GB
+
++------------------ E N D   M A P D L   S T A T I S T I C S -------------------+
+
+
+ *-----------------------------------------------------------------------------*
+ |                                                                             |
+ |                               RUN COMPLETED                                 |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Ansys MAPDL 2027 R1         Build 27.1         UP20261109    WINDOWS x64   |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Database Requested(-db)     1024 MB     Scratch Memory Requested      0 MB |
+ |  Max Database Used(Master)      1 MB     Max Scratch Used(Master)      1 MB |
+ |  Max Database Used(Workers)     1 MB     Max Scratch Used(Workers)     1 MB |
+ |  Sum Database Used(All)         2 MB     Sum Scratch Used(All)         2 MB |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |        CP Time      (sec) =          0.234       Time  =  12:13:26          |
+ |        Elapsed Time (sec) =         11.951       Date  =  12/10/2026        |
+ |                                                                             |
+ *-----------------------------------------------------------------------------*

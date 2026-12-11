@@ -1,0 +1,10 @@
+Python=3.12.10
+PyMAPDL=0.74.1
+Mapdl
+-----
+PyMAPDL Version:     0.74.1
+Interface:           grpc
+Product:             Ansys Mechanical Enterprise Academic Student
+MAPDL Version:       27.1
+Running on:          localhost
+                     (127.0.0.1)

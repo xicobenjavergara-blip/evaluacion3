@@ -1,0 +1,6 @@
+! APDL log script generated using PyMAPDL (ansys.mapdl.core 0.74.1)
+/STATUS,PROD
+/STATUS,PROD
+/INQUIRE,,DIRECTORY,,
+/INQUIRE,,DIRECTORY,,
+FINISH

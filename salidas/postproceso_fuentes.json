@@ -1,0 +1,18 @@
+{
+  "convergencia": "salidas/convergencia_20261210_124405_130666",
+  "parametrico": "salidas/parametrico_20261210_130239_916575",
+  "apdl": "salidas/apdl_20261210_123445_675962",
+  "malla_parametrico": [
+    "M2"
+  ],
+  "casos_ok": 12,
+  "casos_fallo": 0,
+  "tolerancias": {
+    "equilibrio_pct": 0.1,
+    "cambio_u_pct": 2.0,
+    "cambio_sx_pct": 5.0,
+    "equivalencia_rel": 1e-06,
+    "lineal_rel": 1e-06,
+    "resultante_rel": 1e-09
+  }
+}

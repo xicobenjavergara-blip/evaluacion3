@@ -1,0 +1,441 @@
+
+ /INPUT FILE=    LINE=       0
+
+ CLEAR MAPDL DATABASE AND RESTART
+
+ Ansys Mechanical Enterprise Academic Student      
+
+ PARAMETER LARGO =     5000.000000    
+
+ PARAMETER ANCHO =     200.0000000    
+
+ PARAMETER HMAD =     300.0000000    
+
+ PARAMETER HCON =     100.0000000    
+
+ PARAMETER EMAD =     10000.00000    
+
+ PARAMETER NUMAD =    0.3000000000    
+
+ PARAMETER ECON =     30000.00000    
+
+ PARAMETER NUCON =    0.2000000000    
+
+ PARAMETER CARGAQ =     8.000000000    
+
+ PARAMETER NX =     40.00000000    
+
+ PARAMETER NYM =     6.000000000    
+
+ PARAMETER NYC =     2.000000000    
+   *****MAPDL VERIFICATION RUN ONLY*****
+     DO NOT USE RESULTS FOR PRODUCTION
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ ELEMENT TYPE          1 IS PLANE182     2-D 4-NODE PLANE STRS SOLID 
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY  
+  TWO-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PLANE182     2-D 4-NODE PLANE STRS SOLID 
+  KEYOPT( 1- 6)=        2      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY  
+  TWO-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PLANE182     2-D 4-NODE PLANE STRS SOLID 
+  KEYOPT( 1- 6)=        2      0      3        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY  
+  TWO-DIMENSIONAL MODEL
+
+ REAL CONSTANT SET          1  ITEMS   1 TO   6
+    200.00       0.0000       0.0000       0.0000       0.0000       0.0000    
+
+ MATERIAL          1     EX   =   10000.00      
+
+ MATERIAL          1     PRXY =  0.3000000      
+
+ MATERIAL          2     EX   =   30000.00      
+
+ MATERIAL          2     PRXY =  0.2000000      
+
+ ELEMENT TYPE SET TO         1
+
+ REAL CONSTANT NUMBER=        1
+
+ /INPUT FILE=    LINE=       0
+
+ PARAMETER NYTOT =     8.000000000    
+
+ PARAMETER DX =     125.0000000    
+
+ *DO LOOP ON PARAMETER= JJ FROM  0.0000     TO  8.0000     BY  1.0000    
+
+ *IF  JJ  ( =   0.00000     )  LE  
+      NYM  ( =   6.00000     )  THEN    
+
+ PARAMETER YCOR =     0.000000000    
+
+ *ELSE
+
+ *ENDIF
+
+ *DO LOOP ON PARAMETER= II FROM  0.0000     TO  40.000     BY  1.0000    
+
+ PARAMETER NID =     1.000000000    
+
+ NODE          1  KCS=      0  X,Y,Z=  0.0000       0.0000       0.0000     
+
+ *ENDDO  INDEX= II                              
+
+ *ENDDO  INDEX= JJ                              
+
+ *DO LOOP ON PARAMETER= JJ FROM  0.0000     TO  7.0000     BY  1.0000    
+
+ *IF  JJ  ( =   0.00000     )  LT  
+      NYM  ( =   6.00000     )  THEN    
+
+ MATERIAL NUMBER SET TO         1
+
+ *ELSE
+
+ *ENDIF
+
+ *DO LOOP ON PARAMETER= II FROM  0.0000     TO  39.000     BY  1.0000    
+
+ PARAMETER N1 =     1.000000000    
+
+ PARAMETER N2 =     2.000000000    
+
+ PARAMETER N4 =     42.00000000    
+
+ PARAMETER N3 =     43.00000000    
+
+ ELEMENT      1       1      2     43     42
+
+ *ENDDO  INDEX= II                              
+
+ *ENDDO  INDEX= JJ                              
+
+ PARAMETER NMID =     21.00000000    
+
+ PARAMETER NROD =     41.00000000    
+
+ PARAMETER NPMAD =     144.0000000    
+
+ PARAMETER NPCON =     308.0000000    
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES           41 TO          41 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ REPLACE    THE FOLLOWING NODAL LOADS
+  REAL FACTOR=  1.0000       IMAGINARY FACTOR=  1.0000    
+
+ PARAMETER NTOP1 =     329.0000000    
+
+ PARAMETER NTOP2 =     369.0000000    
+
+ PARAMETER FTOT =     0.000000000    
+
+ *DO LOOP ON PARAMETER= KK FROM  329.00     TO  369.00     BY  1.0000    
+
+ PARAMETER FNOD =     1000.000000    
+
+ *IF  KK  ( =   329.000     )  EQ  
+      NTOP1  ( =   329.000     )  THEN    
+
+ PARAMETER FNOD =     500.0000000    
+
+ *ENDIF
+
+ *IF  KK  ( =   329.000     )  EQ  
+      NTOP2  ( =   369.000     )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES       329 TO      329 BY        1
+  REAL= -500.000000       IMAG=  0.00000000    
+
+ PARAMETER FTOT =    -500.0000000    
+
+ *ENDDO  INDEX= KK                              
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =         0.000
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ SMALL DEFORMATION ANALYSIS
+
+ WRITE ALL  ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** NOTE ***                            ELAPSED TIME =       0.000   TIME= 00:00:00
+ There is no title defined for this analysis.                            
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE  1 IS PLANE182 WITH PLANE STRESS OPTION. KEYOPT(1) IS ALREADY
+ SET AS SUGGESTED.
+
+
+   *****MAPDL VERIFICATION RUN ONLY*****
+     DO NOT USE RESULTS FOR PRODUCTION
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .2-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY  
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            ELAPSED TIME =       0.000   TIME= 00:00:00
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            ELAPSED TIME =       0.000   TIME= 00:00:00
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+  
+  
+     D I S T R I B U T E D   D O M A I N   D E C O M P O S E R
+  
+  ...Number of elements: 320
+  ...Number of nodes:    369
+  ...Decompose to 0 CPU domains
+  ...Element load balance ratio =     0.000
+
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+       ALL        ALL               
+
+
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 5406250 at element 0.                                         
+ Minimum = 1867216.12 at element 0.                                      
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER     ENAME   TOTAL ELAPSED   AVG ELAPSED
+
+        1       320  PLANE182          0.0000   0.000000000
+ Elapsed Time at end of element matrix formulation = 0.                  
+
+ DISTRIBUTED SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =         735,    Maximum wavefront =      0
+  Memory available (MB) =    0.0    ,  Memory required (MB) =    0.0    
+
+ Distributed sparse solver maximum pivot= 0 at node 0 .                  
+ Distributed sparse solver minimum pivot= 0 at node 0 .                  
+ Distributed sparse solver minimum pivot in absolute value= 0 at node 0  
+ .                                                                       
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER     ENAME   TOTAL ELAPSED   AVG ELAPSED
+
+        1       320  PLANE182          0.0000   0.000000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER     ENAME   TOTAL ELAPSED   AVG ELAPSED
+
+        1       320  PLANE182          0.0000   0.000000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =         0.000
+
+
+   *****MAPDL VERIFICATION RUN ONLY*****
+     DO NOT USE RESULTS FOR PRODUCTION
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            ELAPSED TIME =       0.000   TIME= 00:00:00
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE=                                                                         
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE=                                                                         
+
+ RSYS KEY SET TO   0
+
+ USE THE GLOBAL COORDINATE SYSTEM FOR SOLUTION RESULTS
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ *GET  UMID      FROM  NODE     21  ITEM=U    Y     VALUE= -3.93082865    
+
+ *GET  RAY       FROM  NODE         1  ITEM=RF   FY    VALUE=  20000.0000     
+
+ *GET  RBY       FROM  NODE        41  ITEM=RF   FY    VALUE=  20000.0000     
+
+ SELECT       FOR ITEM=MAT  COMPONENT=    
+  IN RANGE         1 TO          1 STEP          1
+
+        240  ELEMENTS (OF        320  DEFINED) SELECTED BY  ESEL  COMMAND.
+
+ SELECT      ALL NODES HAVING ANY ELEMENT IN ELEMENT SET.
+
+        287 NODES (OF        369  DEFINED) SELECTED FROM
+      240 SELECTED ELEMENTS BY NSLE COMMAND.
+
+ *GET  SXM       FROM  NODE    144  ITEM=S    X     VALUE=  1.46393573    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ SELECT       FOR ITEM=MAT  COMPONENT=    
+  IN RANGE         2 TO          2 STEP          1
+
+         80  ELEMENTS (OF        320  DEFINED) SELECTED BY  ESEL  COMMAND.
+
+ SELECT      ALL NODES HAVING ANY ELEMENT IN ELEMENT SET.
+
+        123 NODES (OF        369  DEFINED) SELECTED FROM
+       80 SELECTED ELEMENTS BY NSLE COMMAND.
+
+ *GET  SXC       FROM  NODE    308  ITEM=S    X     VALUE= -4.40130711    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ *GET  CXU       FROM  NODE        21  ITEM=LOC  X     VALUE=  2500.00000     
+
+ *GET  CYU       FROM  NODE        21  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  CXM       FROM  NODE       144  ITEM=LOC  X     VALUE=  2500.00000     
+
+ *GET  CYM       FROM  NODE       144  ITEM=LOC  Y     VALUE=  150.000000     
+
+ *GET  CXC       FROM  NODE       308  ITEM=LOC  X     VALUE=  2500.00000     
+
+ *GET  CYC       FROM  NODE       308  ITEM=LOC  Y     VALUE=  350.000000     
+
+ PARAMETER STATUS- UMID  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ UMID                             -3.93082865                  SCALAR
+
+ PARAMETER STATUS- RAY  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ RAY                               20000.0000                  SCALAR
+
+ PARAMETER STATUS- RBY  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ RBY                               20000.0000                  SCALAR
+
+ PARAMETER STATUS- SXM  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ SXM                               1.46393573                  SCALAR
+
+ PARAMETER STATUS- SXC  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ SXC                              -4.40130711                  SCALAR
+
+ PARAMETER STATUS- FTOT  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ FTOT                             -40000.0000                  SCALAR
+
+ PARAMETER STATUS- CXU  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ CXU                               2500.00000                  SCALAR
+
+ PARAMETER STATUS- CYU  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ CYU                               0.00000000                  SCALAR
+
+ PARAMETER STATUS- CXM  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ CXM                               2500.00000                  SCALAR
+
+ PARAMETER STATUS- CYM  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ CYM                               150.000000                  SCALAR
+
+ PARAMETER STATUS- CXC  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ CXC                               2500.00000                  SCALAR
+
+ PARAMETER STATUS- CYC  (     44 PARAMETERS DEFINED)
+                  (INCLUDING        2 INTERNAL PARAMETERS)
+
+ NAME                              VALUE                        TYPE  DIMENSIONS
+ CYC                               350.000000                  SCALAR
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =         0.000
+
+
