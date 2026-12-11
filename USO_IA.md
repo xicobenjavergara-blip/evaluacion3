@@ -43,3 +43,19 @@ No se incluyeron credenciales en las consultas. Se compartieron capturas de la t
 
 - **Consulta:** escribir el postproceso (`verificacion.csv`, tabla de convergencia, tablas LaTeX y las dos figuras) y analizar los resultados del barrido paramétrico con la malla M2.
 - **Contenido incorporado:** el código del postproceso, 19 pruebas con datos sintéticos y el análisis del barrido (equilibrio, escalamiento con q, sensibilidad a Ec, diferencia con Euler-Bernoulli y una estimación gruesa del cortante), sin modificaciones. Las tolerancias de equivalencia, de escalamiento lineal y de resultante nodal son criterios propios del equipo.
+- **Comprobación independiente:** `python src/postproceso.py` se ejecutó en el equipo sobre `salidas\convergencia_20261210_124405_130666`, `salidas\parametrico_20261210_130239_916575` y `salidas\apdl_20261210_123445_675962`; los dos CSV generados son idénticos a los de una corrida aparte del asistente, y las cifras coinciden con un cálculo previo hecho con un script distinto. Las figuras generadas se revisaron visualmente y las tablas LaTeX se probaron en una compilación de prueba (caben en el ancho de página). Las pruebas del postproceso usan datos sintéticos: no validan el solver.
+- **Decisión:** se incorporó. La estimación del cortante es solo de orden de magnitud; se declara como hipótesis sin confirmar y no como explicación de la diferencia con Euler-Bernoulli.
+
+## 7. `informe/main.tex` y revisión de cifras
+
+- **Consulta:** redactar el borrador del informe de 3 páginas con las secciones que pide la consigna, y revisar el formato de las figuras.
+- **Contenido incorporado:** el borrador del informe y una corrección del formato de ejes de `postproceso.py`, con su prueba. Las cifras del texto salen de los CSV. La medición real propuesta es un diseño de ensayo, no una medición hecha, y así lo dice el informe.
+- **Comprobación:** un script del asistente recalculó desde los `resultados.csv` crudos cada cifra citada (equilibrio, cambios M2→M3, sensibilidad a Ec, escalamiento con q, diferencias con Euler-Bernoulli, brecha y estimación del cortante) y todas coinciden con el texto. En la copia del asistente el informe compila en 3 páginas, sin el paquete de español. Pendiente del equipo: compilar con su LaTeX, confirmar que no pasa de 3 páginas y revisar el texto.
+- **Decisión:** se incorporó como borrador. El equipo debe leer el texto, las interpretaciones y las conclusiones, y reescribir lo que no pueda explicar en la defensa.
+
+## 8. Repositorio, `.gitignore` y empaquetado de la entrega
+
+- **Consulta:** crear el repositorio y subir el proyecto con Git, decidir qué archivos excluir, registrar la URL y el hash en `entrega.json` y armar el ZIP de la entrega.
+- **Contenido incorporado:** los comandos de Git, tres líneas añadidas a `.gitignore` (`.DS_Store`, `*.esav` e `informe/main.log`) y los valores de `entrega.json` y de la columna Commit de la bitácora. El hash y la URL salen de la terminal y del navegador del equipo.
+- **Comprobación:** `git push` terminó en `main -> main`; `git status` mostró que no entraban `.venv` ni archivos privados; `python verificar_entrega.py` se ejecuta sobre el ZIP final.
+- **Decisión:** se incorporó. Los archivos se subieron con el usuario propio; el hash registrado es el del primer commit.
