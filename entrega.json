@@ -1,7 +1,9 @@
 {
   "evaluacion": "H03",
-  "integrantes": ["Benjamin vergara" ],
-  "url_repositorio": "COMPLETAR",
-  "commit": "COMPLETAR",
+  "integrantes": [
+    "Benjamin vergara"
+  ],
+  "url_repositorio": "https://github.com/xicobenjavergara-blip/evaluacion3",
+  "commit": "89fddbd4bef653da1696bae50557294c77010824",
   "estado": "por_completar"
 }
